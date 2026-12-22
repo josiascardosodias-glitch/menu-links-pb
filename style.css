@@ -1,0 +1,134 @@
+/* Menu de links — modelo C, preto e branco */
+:root {
+  --fundo: #0A0A0A;
+  --texto: #F2F2F2;
+  --texto-forte: #FFFFFF;
+  --cinza: #8C8C8C;
+  --linha: #262626;
+
+  --fonte-display: 'Bricolage Grotesque', sans-serif;
+  --fonte-serif: 'Instrument Serif', serif;
+  --fonte-mono: 'JetBrains Mono', monospace;
+
+  --curva: cubic-bezier(.2, .8, .2, 1);
+}
+
+* { box-sizing: border-box; }
+
+html, body { overflow-x: clip; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte-display);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+.page {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 56px 24px 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.topo,
+.rodape {
+  font-family: var(--fonte-mono);
+  letter-spacing: 0.12em;
+  color: var(--cinza);
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 18px;
+}
+
+.titulo {
+  margin: 0 0 30px;
+  font-size: clamp(32px, 20vw, 58px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+}
+
+.ponto {
+  font-family: var(--fonte-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 0;
+  border-top: 1px solid var(--linha);
+}
+
+.link:last-child { border-bottom: 1px solid var(--linha); }
+
+.num {
+  width: 18px;
+  font-family: var(--fonte-mono);
+  font-size: 11px;
+  color: var(--cinza);
+}
+
+.nome {
+  flex: 1;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  transition: transform .55s var(--curva), color .4s;
+}
+
+.tag {
+  font-family: var(--fonte-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--cinza);
+}
+
+.seta {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--texto);
+  stroke-width: 1.5;
+  transition: transform .55s var(--curva);
+}
+
+.link:active .nome { transform: translateX(8px); color: var(--texto-forte); }
+
+.link:focus-visible {
+  outline: 2px solid var(--texto);
+  outline-offset: 4px;
+}
+
+/* Efeitos de mouse só em computador */
+@media (hover: hover) and (pointer: fine) {
+  .link:hover .nome { transform: translateX(8px); color: var(--texto-forte); }
+  .link:hover .seta { transform: rotate(45deg); }
+}
+
+.rodape {
+  margin-top: 28px;
+  font-size: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nome, .seta { transition: none; }
+}
